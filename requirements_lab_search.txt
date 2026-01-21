@@ -1,0 +1,16 @@
+# Lab Results Search System - Requirements
+# PostgreSQL -> Elasticsearch -> Flask Web UI
+
+# Core dependencies
+flask==3.0.0
+python-dotenv==1.0.0
+psycopg2-binary==2.9.9
+elasticsearch==8.11.1
+
+# Optional but recommended
+gunicorn==21.2.0  # Production WSGI server
+Werkzeug==3.0.1   # Flask dependency (explicitly pinned)
+
+# Development dependencies (optional)
+# pytest==7.4.3
+# pytest-flask==1.3.0

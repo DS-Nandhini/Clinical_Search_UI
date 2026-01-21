@@ -1,0 +1,1 @@
+select * from patient_mapping_apex_his

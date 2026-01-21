@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataLake Lab Search - Quick Access</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .card-blue { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-green { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .card-purple { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .card-orange { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .card-teal { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #1a202c;
+        }
+        
+        .card p {
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        
+        .card-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #edf2f7;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            font-weight: 600;
+        }
+        
+        .new-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .info-section {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+        }
+        
+        .info-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+        
+        .info-section ul {
+            list-style: none;
+        }
+        
+        .info-section li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        
+        .info-section li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔬 Clinical Data Lake</h1>
+            <p>Advanced Lab Search & Analysis Platform</p>
+        </div>
+        
+        <div class="grid">
+            <a href="http://localhost:3001/uhid-search" class="card">
+                <div class="card-icon card-blue">🔍</div>
+                <h2>UHID Search</h2>
+                <p>Search lab results by patient UHID. View comprehensive patient history and test results.</p>
+                <span class="card-badge">Patient-Centric</span>
+            </a>
+            
+            <a href="http://localhost:3001/lab-parameter-search" class="card">
+                <div class="card-icon card-green">🎯</div>
+                <h2>Lab Parameter Search</h2>
+                <p>Google-style search with intelligent operators. Filter by ranges with dynamic sliders.</p>
+                <span class="card-badge">Smart Search</span>
+                <span class="card-badge new-badge">NEW!</span>
+            </a>
+            
+            <a href="http://localhost:3001/clinical-research" class="card">
+                <div class="card-icon card-purple">📊</div>
+                <h2>Clinical Research</h2>
+                <p>Multi-parameter cohort analysis. Advanced filtering with AND/OR logic.</p>
+                <span class="card-badge">Research Tools</span>
+            </a>
+            
+            <a href="http://localhost:3001/advanced-search" class="card">
+                <div class="card-icon card-orange">✨</div>
+                <h2>Advanced Search</h2>
+                <p>Natural language processing for complex queries. AI-powered parameter matching.</p>
+                <span class="card-badge">AI-Powered</span>
+            </a>
+            
+            <a href="http://localhost:3001/lab-cohort-search" class="card">
+                <div class="card-icon card-teal">📈</div>
+                <h2>Lab Cohort Search</h2>
+                <p>Test-driven search with visualizations. Build patient cohorts for research.</p>
+                <span class="card-badge">Analytics</span>
+            </a>
+        </div>
+        
+        <div class="info-section">
+            <h3>🚀 Quick Start Guide</h3>
+            <ul>
+                <li><strong>Lab Parameter Search:</strong> Try "hemoglobin > 13" or "creatinine less 2"</li>
+                <li><strong>Fuzzy Matching:</strong> Works with typos like "grater than" or "eqal"</li>
+                <li><strong>Range Filtering:</strong> Use sliders to fine-tune your results</li>
+                <li><strong>Real-time Updates:</strong> Results update instantly as you type</li>
+                <li><strong>Color Coding:</strong> Red values indicate abnormal results</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>💡 Tip: Bookmark this page for quick access to all search tools</p>
+            <p style="margin-top: 8px; font-size: 0.9rem;">Server: http://localhost:3001</p>
+        </div>
+    </div>
+</body>
+</html>

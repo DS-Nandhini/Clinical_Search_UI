@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Results Search - Quick Access</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .card h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card p {
+            font-size: 1em;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .icon {
+            font-size: 2em;
+        }
+        
+        .info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .info h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .info ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info li {
+            padding: 8px 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .status {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔬 Lab Results Search System</h1>
+            <p>Quick Access Portal <span class="status">● ONLINE</span></p>
+        </div>
+        
+        <div class="cards">
+            <a href="http://172.17.80.1:3001/uhid-search" class="card">
+                <h2><span class="icon">🔍</span> UHID Search</h2>
+                <p>
+                    Search patient lab results by UHID. Access complete lab history from both HIS and APEX systems.
+                </p>
+            </a>
+            
+            <a href="http://172.17.80.1:3001/clinical-research" class="card">
+                <h2><span class="icon">🧬</span> Clinical Research</h2>
+                <p>
+                    Advanced cohort analysis with multi-parameter search. Supports AND/OR logic for complex queries.
+                </p>
+            </a>
+        </div>
+        
+        <div class="info">
+            <h3>🎯 Features</h3>
+            <ul>
+                <li>Real-time search across HIS and APEX databases</li>
+                <li>Patient-level intersection logic for accurate results</li>
+                <li>Visual analytics with charts and demographics</li>
+                <li>Export results for further analysis</li>
+                <li>Network accessible - share with your team</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>Server: ITD-DESG-1715 (172.17.80.1)</p>
+            <p>Last Updated: January 9, 2026</p>
+        </div>
+    </div>
+    
+    <script>
+        // Check if services are online
+        fetch('http://172.17.80.1:3001')
+            .then(response => {
+                if (response.ok) {
+                    document.querySelector('.status').textContent = '● ONLINE';
+                }
+            })
+            .catch(() => {
+                document.querySelector('.status').textContent = '● OFFLINE';
+                document.querySelector('.status').style.background = '#ef4444';
+            });
+    </script>
+</body>
+</html>
